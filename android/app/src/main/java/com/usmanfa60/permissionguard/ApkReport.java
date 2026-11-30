@@ -7,6 +7,8 @@ final class ApkReport {
     String fileName;
     String appLabel;
     String packageName;
+    String analysisSource;
+    String hashScope;
     String versionName;
     long versionCode;
     long fileSize;

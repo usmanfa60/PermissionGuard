@@ -1,20 +1,30 @@
 package com.usmanfa60.permissionguard;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.Gravity;
 import android.view.View;
 import android.view.Window;
 import android.widget.Button;
+import android.widget.BaseAdapter;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ListView;
 import android.widget.ProgressBar;
+import android.widget.SearchView;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -24,6 +34,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
+import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -33,7 +44,11 @@ import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.TimeZone;
@@ -41,10 +56,11 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public final class MainActivity extends Activity {
-    private static final int REQUEST_PICK_APK = 100;
     private static final int REQUEST_EXPORT_REPORT = 101;
     private static final String CATALOG_URL = "https://raw.githubusercontent.com/usmanfa60/PermissionGuard/refs/heads/main/data/permission_catalog.json";
     private static final String CATALOG_CACHE_NAME = "permission_catalog_cache.json";
+    private static final String APP_LIST_PREFS = "installed_app_list_consent";
+    private static final String APP_LIST_CONSENT_KEY = "disclosed_and_accepted";
     private static final int MAX_CATALOG_SIZE_BYTES = 512 * 1024;
     private static final int COLOR_BG = Color.rgb(11, 18, 32);
     private static final int COLOR_PANEL = Color.rgb(17, 27, 44);
@@ -110,15 +126,15 @@ public final class MainActivity extends Activity {
         addSpace(30);
         addText(content, "MOBILE APK INSPECTOR", 11, COLOR_GREEN, true, 1);
         addSpace(10);
-        addText(content, "Review an APK before you install it.", 31, COLOR_TEXT, true, 0);
+        addText(content, "Review an installed app.", 31, COLOR_TEXT, true, 0);
         addSpace(10);
         addText(content,
-                "Read its declared permissions, package settings and signer metadata on this device.",
+                "Choose an app from your phone's app list. Review its declared permissions, package settings and signer metadata here.",
                 15, COLOR_MUTED, false, 0);
         addSpace(22);
 
-        scanButton = makeButton("Select an APK to analyze", COLOR_GREEN, COLOR_BG);
-        scanButton.setOnClickListener(view -> openApkPicker());
+        scanButton = makeButton("Select an installed app to analyze", COLOR_GREEN, COLOR_BG);
+        scanButton.setOnClickListener(view -> openInstalledAppPicker());
         content.addView(scanButton, matchWrap());
         addSpace(8);
         catalogButton = makeButton("Refresh permission catalog online", COLOR_PANEL, COLOR_TEXT);
@@ -139,8 +155,8 @@ public final class MainActivity extends Activity {
         addText(privacyNotice, "ON-DEVICE ANALYSIS", 11, COLOR_GREEN, true, 1);
         addSpace(6);
         addText(privacyNotice,
-                "The APK is copied to private temporary storage, inspected locally, then removed. "
-                        + "APK contents are never uploaded. The optional HTTPS refresh downloads only "
+                "The selected app's base APK is copied to private temporary storage, inspected locally, then removed. "
+                        + "Installed app names and APK contents are never uploaded. The optional HTTPS refresh downloads only "
                         + "the permission catalog from the public project repository.",
                 13, COLOR_MUTED, false, 0);
         content.addView(privacyNotice, matchWrap());
@@ -156,14 +172,15 @@ public final class MainActivity extends Activity {
         addText(limits, "STATIC ANALYSIS LIMITS", 11, COLOR_AMBER, true, 1);
         addSpace(6);
         addText(limits,
-                "Version 1.1 reviews package metadata and selected manifest indicators. "
+                "Version 1.2 reviews installed package metadata and selected manifest indicators. "
                         + "It does not inspect runtime behavior or prove that an APK is safe. "
-                        + "Declared permissions are not proof that access was granted or used.",
+                        + "Declared permissions are not proof that access was granted or used. "
+                        + "For split apps, the hash covers the base APK only.",
                 12, COLOR_MUTED, false, 0);
         content.addView(limits, matchWrap());
 
         addSpace(20);
-        TextView footer = addText(content, "PermissionGuard v1.1  ·  Local scan  ·  Online catalog  ·  MIT License",
+        TextView footer = addText(content, "PermissionGuard v1.2  ·  Local scan  ·  Online catalog  ·  MIT License",
                 11, COLOR_MUTED, false, 1);
         footer.setGravity(Gravity.CENTER);
     }
@@ -181,7 +198,7 @@ public final class MainActivity extends Activity {
 
         LinearLayout brandText = column();
         TextView name = addText(brandText, "PermissionGuard", 15, COLOR_TEXT, true, 0);
-        TextView edition = addText(brandText, "ANDROID  ·  VERSION 1.1", 9, COLOR_MUTED, true, 0);
+        TextView edition = addText(brandText, "ANDROID  ·  VERSION 1.2", 9, COLOR_MUTED, true, 0);
         edition.setLetterSpacing(0.08f);
         LinearLayout.LayoutParams brandParams = new LinearLayout.LayoutParams(0,
                 LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
@@ -199,53 +216,47 @@ public final class MainActivity extends Activity {
         content.addView(header, matchWrap());
     }
 
-    private void openApkPicker() {
-        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
-        intent.addCategory(Intent.CATEGORY_OPENABLE);
-        intent.setType("*/*");
-        intent.putExtra(Intent.EXTRA_MIME_TYPES,
-                new String[]{"application/vnd.android.package-archive", "application/octet-stream"});
-        try {
-            startActivityForResult(intent, REQUEST_PICK_APK);
-        } catch (RuntimeException ex) {
-            Toast.makeText(this, "No file picker is available on this device.", Toast.LENGTH_LONG).show();
-        }
-    }
-
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if (resultCode != RESULT_OK || data == null || data.getData() == null) return;
-        if (requestCode == REQUEST_PICK_APK) {
-            startScan(data.getData());
-        } else if (requestCode == REQUEST_EXPORT_REPORT) {
-            writeReport(data.getData());
-        }
-    }
-
-    private void startScan(Uri uri) {
-        String fileName = resolveDisplayName(uri);
-        if (fileName == null || !fileName.toLowerCase(Locale.ROOT).endsWith(".apk")) {
-            showError("Choose an APK file ending in .apk.");
+    private void openInstalledAppPicker() {
+        SharedPreferences preferences = getSharedPreferences(APP_LIST_PREFS, MODE_PRIVATE);
+        if (!preferences.getBoolean(APP_LIST_CONSENT_KEY, false)) {
+            new AlertDialog.Builder(this)
+                    .setTitle("Installed app list access")
+                    .setMessage("PermissionGuard reads the installed app list so you can choose an app for local analysis. "
+                            + "App names, package IDs and APK contents stay on this phone and are never sent online. "
+                            + "The optional web connection downloads only the permission catalog.")
+                    .setPositiveButton("Continue", (dialog, which) -> {
+                        preferences.edit().putBoolean(APP_LIST_CONSENT_KEY, true).apply();
+                        loadInstalledAppPicker();
+                    })
+                    .setNegativeButton("Cancel", null)
+                    .show();
             return;
         }
+        loadInstalledAppPicker();
+    }
 
-        latestReport = null;
-        resultsContainer.setVisibility(View.GONE);
+    private void loadInstalledAppPicker() {
+        scanButton.setEnabled(false);
+        scanButton.setText("Loading installed apps...");
         progressBar.setVisibility(View.VISIBLE);
         statusText.setVisibility(View.VISIBLE);
-        statusText.setText("Validating and analyzing locally…");
-        scanButton.setEnabled(false);
-        scanButton.setText("Analyzing APK…");
+        statusText.setText("Loading apps available in your app list...");
+        statusText.setTextColor(COLOR_MUTED);
 
         executor.execute(() -> {
             try {
-                ApkReport report = ApkInspector.scan(getApplicationContext(), uri, fileName);
-                mainHandler.post(() -> showReport(report));
+                List<InstalledAppChoice> apps = getInstalledApps();
+                mainHandler.post(() -> {
+                    progressBar.setVisibility(View.GONE);
+                    scanButton.setEnabled(true);
+                    scanButton.setText("Select an installed app to analyze");
+                    statusText.setText("Choose an installed app. Gallery and file folders are not opened.");
+                    showInstalledAppDialog(apps);
+                });
             } catch (Exception ex) {
                 String message = ex.getMessage();
                 if (message == null || message.trim().isEmpty()) {
-                    message = "The APK could not be analyzed.";
+                    message = "Android could not read the installed app list.";
                 }
                 String finalMessage = message;
                 mainHandler.post(() -> showError(finalMessage));
@@ -253,19 +264,135 @@ public final class MainActivity extends Activity {
         });
     }
 
-    private String resolveDisplayName(Uri uri) {
-        String name = null;
-        try (android.database.Cursor cursor = getContentResolver().query(
-                uri, new String[]{android.provider.OpenableColumns.DISPLAY_NAME}, null, null, null)) {
-            if (cursor != null && cursor.moveToFirst()) {
-                int index = cursor.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME);
-                if (index >= 0) name = cursor.getString(index);
-            }
-        } catch (RuntimeException ignored) {
-            // Use a safe fallback if a document provider omits display-name metadata.
+    @SuppressWarnings("deprecation")
+    private List<InstalledAppChoice> getInstalledApps() {
+        PackageManager packageManager = getPackageManager();
+        List<ApplicationInfo> installedApps;
+        if (Build.VERSION.SDK_INT >= 33) {
+            installedApps = packageManager.getInstalledApplications(
+                    PackageManager.ApplicationInfoFlags.of(0));
+        } else {
+            installedApps = packageManager.getInstalledApplications(0);
         }
-        if (name == null || name.trim().isEmpty()) name = "selected.apk";
-        return name;
+        Map<String, InstalledAppChoice> uniqueApps = new LinkedHashMap<>();
+        for (ApplicationInfo app : installedApps) {
+            if (app.packageName == null || app.packageName.equals(getPackageName())
+                    || app.sourceDir == null) {
+                continue;
+            }
+            File source = new File(app.sourceDir);
+            if (!source.isFile() || !source.canRead()) continue;
+
+            CharSequence appLabel;
+            try {
+                appLabel = packageManager.getApplicationLabel(app);
+            } catch (RuntimeException ex) {
+                appLabel = app.packageName;
+            }
+            String label = appLabel == null || appLabel.toString().trim().isEmpty()
+                    ? app.packageName : appLabel.toString();
+            uniqueApps.putIfAbsent(app.packageName, new InstalledAppChoice(app, label));
+        }
+
+        List<InstalledAppChoice> choices = new ArrayList<>(uniqueApps.values());
+        choices.sort(Comparator.comparing(choice -> choice.label.toLowerCase(Locale.ROOT)));
+        return choices;
+    }
+
+    private void showInstalledAppDialog(List<InstalledAppChoice> apps) {
+        if (apps.isEmpty()) {
+            showError("No readable installed apps were found in your app list.");
+            return;
+        }
+
+        SearchView search = new SearchView(this);
+        search.setIconifiedByDefault(false);
+        search.setQueryHint("Search installed apps");
+
+        ListView list = new ListView(this);
+        InstalledAppAdapter adapter = new InstalledAppAdapter(apps);
+        list.setAdapter(adapter);
+        TextView empty = new TextView(this);
+        empty.setText("No matching apps.");
+        empty.setTextColor(COLOR_MUTED);
+        empty.setGravity(Gravity.CENTER);
+        list.setEmptyView(empty);
+
+        LinearLayout dialogBody = column();
+        dialogBody.addView(search, matchWrap());
+        dialogBody.addView(list, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, dp(400)));
+        dialogBody.addView(empty, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, dp(100)));
+
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle("Select an installed app")
+                .setView(dialogBody)
+                .setNegativeButton("Cancel", null)
+                .create();
+        list.setOnItemClickListener((parent, view, position, id) -> {
+            InstalledAppChoice choice = adapter.getItem(position);
+            dialog.dismiss();
+            startScanInstalledApp(choice.applicationInfo);
+        });
+        search.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+            @Override
+            public boolean onQueryTextSubmit(String query) {
+                adapter.filter(query);
+                return true;
+            }
+
+            @Override
+            public boolean onQueryTextChange(String query) {
+                adapter.filter(query);
+                return true;
+            }
+        });
+        dialog.show();
+    }
+
+    private void startScanInstalledApp(ApplicationInfo app) {
+        String appLabel;
+        try {
+            appLabel = getPackageManager().getApplicationLabel(app).toString();
+        } catch (RuntimeException ex) {
+            appLabel = app.packageName;
+        }
+        if (appLabel == null || appLabel.trim().isEmpty()) appLabel = app.packageName;
+        String fileName = appLabel.replaceAll("[^A-Za-z0-9._-]", "_") + ".apk";
+
+        latestReport = null;
+        resultsContainer.setVisibility(View.GONE);
+        progressBar.setVisibility(View.VISIBLE);
+        statusText.setVisibility(View.VISIBLE);
+        statusText.setText("Reading installed app metadata locally...");
+        statusText.setTextColor(COLOR_MUTED);
+        scanButton.setEnabled(false);
+        scanButton.setText("Analyzing installed app...");
+
+        executor.execute(() -> {
+            try {
+                ApkReport report = ApkInspector.scanInstalled(getApplicationContext(),
+                        app.packageName, app.sourceDir, fileName);
+                mainHandler.post(() -> showReport(report));
+            } catch (Exception ex) {
+                String message = ex.getMessage();
+                if (message == null || message.trim().isEmpty()) {
+                    message = "Android could not analyze the installed app.";
+                }
+                String finalMessage = message;
+                mainHandler.post(() -> showError(finalMessage));
+            }
+        });
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == REQUEST_EXPORT_REPORT && resultCode == RESULT_OK
+                && data != null && data.getData() != null) {
+            writeReport(data.getData());
+        }
     }
 
     private void showError(String message) {
@@ -275,7 +402,7 @@ public final class MainActivity extends Activity {
         statusText.setTextColor(COLOR_AMBER);
         if (latestReport == null) resultsContainer.setVisibility(View.GONE);
         scanButton.setEnabled(true);
-        scanButton.setText("Select an APK to analyze");
+        scanButton.setText("Select an installed app to analyze");
     }
 
     private void showReport(ApkReport report) {
@@ -285,7 +412,7 @@ public final class MainActivity extends Activity {
         statusText.setText("Analysis complete. The temporary APK copy was removed.");
         statusText.setTextColor(COLOR_GREEN);
         scanButton.setEnabled(true);
-        scanButton.setText("Analyze another APK");
+        scanButton.setText("Select another installed app");
         resultsContainer.removeAllViews();
         resultsContainer.setVisibility(View.VISIBLE);
 
@@ -351,8 +478,9 @@ public final class MainActivity extends Activity {
         LinearLayout box = card();
         addSectionLabel(box, "PACKAGE DETAILS");
         addSpace(box, 10);
-        addInfoRow(box, "File", report.fileName);
-        addInfoRow(box, "Size", formatBytes(report.fileSize));
+        addInfoRow(box, "Source", report.analysisSource);
+        addInfoRow(box, "App", report.fileName);
+        addInfoRow(box, "Base APK", formatBytes(report.fileSize));
         addInfoRow(box, "Version", report.versionName + "  (code " + report.versionCode + ")");
         addInfoRow(box, "SDK range", sdkLabel(report.minSdk) + "  →  target " + sdkLabel(report.targetSdk));
         addInfoRow(box, "Debuggable", report.debuggable ? "Yes" : "No");
@@ -360,7 +488,7 @@ public final class MainActivity extends Activity {
         addInfoRow(box, "Cleartext flag", report.cleartextTraffic
                 ? "Package metadata permits it" : "Not flagged by package metadata");
         addSpace(box, 5);
-        addText(box, "FILE SHA-256", 10, COLOR_MUTED, true, 0);
+        addText(box, "FILE SHA-256 · " + report.hashScope, 10, COLOR_MUTED, true, 0);
         TextView hash = addText(box, report.sha256, 11, COLOR_BLUE, false, 0);
         hash.setTypeface(Typeface.MONOSPACE);
         hash.setTextIsSelectable(true);
@@ -444,7 +572,7 @@ public final class MainActivity extends Activity {
         addSpace(box, 8);
         if (report.findings.isEmpty()) {
             addText(box,
-                    "No indicators matched the mobile v1.1 rules. This is not a safety guarantee.",
+                    "No indicators matched the mobile v1.2 rules. This is not a safety guarantee.",
                     12, COLOR_MUTED, false, 0);
             return box;
         }
@@ -506,7 +634,7 @@ public final class MainActivity extends Activity {
         Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
         intent.addCategory(Intent.CATEGORY_OPENABLE);
         intent.setType("application/json");
-        intent.putExtra(Intent.EXTRA_TITLE, base + "_PermissionGuard_v1.1.json");
+        intent.putExtra(Intent.EXTRA_TITLE, base + "_PermissionGuard_v1.2.json");
         startActivityForResult(intent, REQUEST_EXPORT_REPORT);
     }
 
@@ -525,12 +653,14 @@ public final class MainActivity extends Activity {
     private JSONObject buildJsonReport(ApkReport report) throws JSONException {
         JSONObject json = new JSONObject();
         json.put("product", "PermissionGuard Android");
-        json.put("version", "1.0");
+        json.put("version", "1.2");
         json.put("analysisType", "static package metadata");
         json.put("generatedAtUtc", utcNow());
+        json.put("analysisSource", report.analysisSource);
         json.put("fileName", report.fileName);
         json.put("fileSizeBytes", report.fileSize);
         json.put("fileSha256", report.sha256);
+        json.put("fileSha256Scope", report.hashScope);
         json.put("applicationLabel", report.appLabel);
         json.put("packageName", report.packageName);
         json.put("versionName", report.versionName);
@@ -593,6 +723,9 @@ public final class MainActivity extends Activity {
 
         JSONArray limitations = new JSONArray();
         limitations.put("Static metadata review only; target code is not installed or executed.");
+        if ("Installed application".equals(report.analysisSource)) {
+            limitations.put("Installed app metadata comes from Android's package manager; the file size and SHA-256 cover the base APK only, not split APKs.");
+        }
         limitations.put("No dynamic analysis, malware verdict, or cryptographic signature verification.");
         limitations.put("Declared permissions do not establish grant status or runtime use.");
         limitations.put("Cleartext behavior can also depend on target SDK and network security configuration.");
@@ -740,6 +873,82 @@ public final class MainActivity extends Activity {
             output.write(json.getBytes(StandardCharsets.UTF_8));
             output.flush();
             output.getFD().sync();
+        }
+    }
+
+    private static final class InstalledAppChoice {
+        final ApplicationInfo applicationInfo;
+        final String label;
+
+        InstalledAppChoice(ApplicationInfo applicationInfo, String label) {
+            this.applicationInfo = applicationInfo;
+            this.label = label;
+        }
+    }
+
+    private final class InstalledAppAdapter extends BaseAdapter {
+        private final List<InstalledAppChoice> allApps;
+        private final List<InstalledAppChoice> visibleApps = new ArrayList<>();
+
+        InstalledAppAdapter(List<InstalledAppChoice> apps) {
+            allApps = new ArrayList<>(apps);
+            visibleApps.addAll(apps);
+        }
+
+        void filter(String query) {
+            String needle = query == null ? "" : query.trim().toLowerCase(Locale.ROOT);
+            visibleApps.clear();
+            for (InstalledAppChoice choice : allApps) {
+                if (needle.isEmpty()
+                        || choice.label.toLowerCase(Locale.ROOT).contains(needle)
+                        || choice.applicationInfo.packageName.toLowerCase(Locale.ROOT).contains(needle)) {
+                    visibleApps.add(choice);
+                }
+            }
+            notifyDataSetChanged();
+        }
+
+        @Override
+        public int getCount() {
+            return visibleApps.size();
+        }
+
+        @Override
+        public InstalledAppChoice getItem(int position) {
+            return visibleApps.get(position);
+        }
+
+        @Override
+        public long getItemId(int position) {
+            return getItem(position).applicationInfo.packageName.hashCode();
+        }
+
+        @Override
+        public View getView(int position, View convertView, android.view.ViewGroup parent) {
+            InstalledAppChoice choice = getItem(position);
+            LinearLayout item = row();
+            item.setPadding(dp(14), dp(8), dp(14), dp(8));
+
+            ImageView icon = new ImageView(MainActivity.this);
+            try {
+                icon.setImageDrawable(getPackageManager().getApplicationIcon(choice.applicationInfo));
+            } catch (RuntimeException ex) {
+                Drawable fallback = getDrawable(android.R.drawable.sym_def_app_icon);
+                icon.setImageDrawable(fallback);
+            }
+            LinearLayout.LayoutParams iconParams = new LinearLayout.LayoutParams(dp(40), dp(40));
+            iconParams.rightMargin = dp(12);
+            item.addView(icon, iconParams);
+
+            LinearLayout labels = column();
+            TextView title = addText(labels, choice.label, 14, COLOR_TEXT, true, 2);
+            title.setMaxLines(1);
+            TextView packageName = addText(labels, choice.applicationInfo.packageName,
+                    10, COLOR_MUTED, false, 0);
+            packageName.setMaxLines(1);
+            item.addView(labels, new LinearLayout.LayoutParams(0,
+                    LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+            return item;
         }
     }
 

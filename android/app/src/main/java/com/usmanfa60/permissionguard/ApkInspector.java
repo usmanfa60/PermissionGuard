@@ -1,6 +1,5 @@
 package com.usmanfa60.permissionguard;
 
-import android.content.ContentResolver;
 import android.content.Context;
 import android.content.pm.ActivityInfo;
 import android.content.pm.ApplicationInfo;
@@ -11,7 +10,6 @@ import android.content.pm.ProviderInfo;
 import android.content.pm.ServiceInfo;
 import android.content.pm.Signature;
 import android.content.pm.SigningInfo;
-import android.net.Uri;
 import android.os.Build;
 
 import java.io.File;
@@ -30,76 +28,25 @@ final class ApkInspector {
 
     private ApkInspector() { }
 
-    static ApkReport scan(Context context, Uri source, String fileName) throws Exception {
+    static ApkReport scanInstalled(Context context, String packageName, String sourcePath,
+                                   String fileName) throws Exception {
         if (fileName == null || !fileName.toLowerCase(Locale.ROOT).endsWith(".apk")) {
-            throw new IllegalArgumentException("Choose a file with the .apk extension.");
+            throw new IllegalArgumentException("The installed app APK could not be identified.");
+        }
+        if (packageName == null || packageName.trim().isEmpty()
+                || sourcePath == null || sourcePath.trim().isEmpty()) {
+            throw new IllegalArgumentException("Android did not provide the installed app package path.");
+        }
+        File source = new File(sourcePath);
+        if (!source.isFile() || !source.canRead()) {
+            throw new IllegalArgumentException("Android could not read this app's installed APK.");
         }
 
         File temp = File.createTempFile("permissionguard-", ".apk", context.getCacheDir());
-        try {
-            String digest = copyAndHash(context.getContentResolver(), source, temp);
+        try (InputStream input = new FileInputStream(source)) {
+            String digest = copyAndHash(input, temp);
             validateZipHeader(temp);
-
-            PackageManager packageManager = context.getPackageManager();
-            int flags = PackageManager.GET_PERMISSIONS
-                    | PackageManager.GET_ACTIVITIES
-                    | PackageManager.GET_SERVICES
-                    | PackageManager.GET_RECEIVERS
-                    | PackageManager.GET_PROVIDERS;
-            if (Build.VERSION.SDK_INT >= 28) {
-                flags |= PackageManager.GET_SIGNING_CERTIFICATES;
-            } else {
-                flags |= PackageManager.GET_SIGNATURES;
-            }
-
-            PackageInfo info;
-            if (Build.VERSION.SDK_INT >= 33) {
-                info = packageManager.getPackageArchiveInfo(
-                        temp.getAbsolutePath(), PackageManager.PackageInfoFlags.of(flags));
-            } else {
-                info = packageManager.getPackageArchiveInfo(temp.getAbsolutePath(), flags);
-            }
-            if (info == null || info.applicationInfo == null || info.packageName == null) {
-                throw new IllegalArgumentException("Android could not read this APK manifest.");
-            }
-
-            ApkReport report = new ApkReport();
-            report.fileName = fileName;
-            report.fileSize = temp.length();
-            report.sha256 = digest;
-            report.packageName = info.packageName;
-            report.versionName = info.versionName == null || info.versionName.trim().isEmpty()
-                    ? "Not declared" : info.versionName;
-            report.versionCode = Build.VERSION.SDK_INT >= 28
-                    ? info.getLongVersionCode() : info.versionCode;
-
-            ApplicationInfo app = info.applicationInfo;
-            app.sourceDir = temp.getAbsolutePath();
-            app.publicSourceDir = temp.getAbsolutePath();
-            CharSequence label;
-            try {
-                label = packageManager.getApplicationLabel(app);
-            } catch (RuntimeException ex) {
-                label = null;
-            }
-            report.appLabel = label == null || label.toString().trim().isEmpty()
-                    ? info.packageName : label.toString();
-            report.minSdk = app.minSdkVersion;
-            report.targetSdk = app.targetSdkVersion;
-            report.debuggable = (app.flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
-            report.allowBackup = (app.flags & ApplicationInfo.FLAG_ALLOW_BACKUP) != 0;
-            report.cleartextTraffic = Build.VERSION.SDK_INT >= 23
-                    && (app.flags & ApplicationInfo.FLAG_USES_CLEARTEXT_TRAFFIC) != 0;
-
-            if (info.requestedPermissions != null) {
-                Set<String> unique = new HashSet<>(Arrays.asList(info.requestedPermissions));
-                report.permissions.addAll(unique);
-                report.permissions.sort(String.CASE_INSENSITIVE_ORDER);
-            }
-            collectComponents(report, info);
-            report.signerSha256 = signerFingerprint(info);
-            score(report);
-            return report;
+            return inspectInstalledPackage(context, temp, fileName, digest, packageName);
         } finally {
             // APK bytes are only kept in the app's private cache while parsing.
             //noinspection ResultOfMethodCallIgnored
@@ -107,14 +54,74 @@ final class ApkInspector {
         }
     }
 
-    private static String copyAndHash(ContentResolver resolver, Uri source, File target) throws Exception {
+    private static ApkReport inspectInstalledPackage(Context context, File baseApk,
+                                                     String fileName, String digest,
+                                                     String packageName) throws Exception {
+        PackageManager packageManager = context.getPackageManager();
+        int flags = PackageManager.GET_PERMISSIONS
+                | PackageManager.GET_ACTIVITIES
+                | PackageManager.GET_SERVICES
+                | PackageManager.GET_RECEIVERS
+                | PackageManager.GET_PROVIDERS;
+        if (Build.VERSION.SDK_INT >= 28) {
+            flags |= PackageManager.GET_SIGNING_CERTIFICATES;
+        } else {
+            flags |= PackageManager.GET_SIGNATURES;
+        }
+
+        PackageInfo info;
+        if (Build.VERSION.SDK_INT >= 33) {
+            info = packageManager.getPackageInfo(packageName, PackageManager.PackageInfoFlags.of(flags));
+        } else {
+            info = packageManager.getPackageInfo(packageName, flags);
+        }
+        if (info == null || info.applicationInfo == null || info.packageName == null) {
+            throw new IllegalArgumentException("Android could not read this installed app's metadata.");
+        }
+
+        ApkReport report = new ApkReport();
+        report.fileName = fileName;
+        report.fileSize = baseApk.length();
+        report.sha256 = digest;
+        report.analysisSource = "Installed application";
+        report.hashScope = "Base APK only";
+        report.packageName = info.packageName;
+        report.versionName = info.versionName == null || info.versionName.trim().isEmpty()
+                ? "Not declared" : info.versionName;
+        report.versionCode = Build.VERSION.SDK_INT >= 28
+                ? info.getLongVersionCode() : info.versionCode;
+
+        ApplicationInfo app = info.applicationInfo;
+        CharSequence label;
+        try {
+            label = packageManager.getApplicationLabel(app);
+        } catch (RuntimeException ex) {
+            label = null;
+        }
+        report.appLabel = label == null || label.toString().trim().isEmpty()
+                ? info.packageName : label.toString();
+        report.minSdk = app.minSdkVersion;
+        report.targetSdk = app.targetSdkVersion;
+        report.debuggable = (app.flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
+        report.allowBackup = (app.flags & ApplicationInfo.FLAG_ALLOW_BACKUP) != 0;
+        report.cleartextTraffic = Build.VERSION.SDK_INT >= 23
+                && (app.flags & ApplicationInfo.FLAG_USES_CLEARTEXT_TRAFFIC) != 0;
+
+        if (info.requestedPermissions != null) {
+            Set<String> unique = new HashSet<>(Arrays.asList(info.requestedPermissions));
+            report.permissions.addAll(unique);
+            report.permissions.sort(String.CASE_INSENSITIVE_ORDER);
+        }
+        collectComponents(report, info);
+        report.signerSha256 = signerFingerprint(info);
+        score(report);
+        return report;
+    }
+
+    private static String copyAndHash(InputStream input, File target) throws Exception {
         MessageDigest digest = MessageDigest.getInstance("SHA-256");
         long total = 0;
-        try (InputStream input = resolver.openInputStream(source);
-             FileOutputStream output = new FileOutputStream(target)) {
-            if (input == null) {
-                throw new IllegalArgumentException("The selected file could not be opened.");
-            }
+        try (FileOutputStream output = new FileOutputStream(target)) {
             byte[] buffer = new byte[64 * 1024];
             int count;
             while ((count = input.read(buffer)) != -1) {

@@ -27,7 +27,7 @@ On first run, create a local administrator account. No default credentials are s
 
 ## Android mobile edition
 
-Download the installable **[PermissionGuard Android v1.1 APK](https://magenta-cat-dee2b1.netlify.app/downloads/PermissionGuard-v1.1.apk)** (Android 8.0+). The APK is also mirrored in [`releases/`](releases/). It is a debug-signed sideload/testing build, not a Play Store release. It scans APK metadata locally, can refresh its permission catalog over HTTPS, and exports a JSON report. It has a smaller feature set than the Windows desktop analyzer; see [the Android build and scope notes](android/README.md).
+Download the installable **[PermissionGuard Android v1.2 APK](https://magenta-cat-dee2b1.netlify.app/downloads/PermissionGuard-v1.2.apk)** (Android 8.0+). The APK is also mirrored in [`releases/`](releases/). It lists installed apps for selection, scans locally, can refresh its permission catalog over HTTPS, and exports a JSON report. It is a debug-signed sideload/testing build, not a Play Store release. See [the Android build and scope notes](android/README.md).
 
 ## Project website (Netlify)
 
