@@ -1,18 +1,18 @@
-# PermissionGuard Android v1.0
+# PermissionGuard Android v1.1
 
 PermissionGuard Android is a native Android companion for the Windows APK analyzer. It is a separate mobile application, not a conversion of the PySide6 desktop interface.
 
-Download the v1.0 sideload APK from the [PermissionGuard website](https://magenta-cat-dee2b1.netlify.app/downloads/PermissionGuard-v1.0.apk) or the public GitHub mirror at [`releases/PermissionGuard-v1.0.apk`](https://github.com/usmanfa60/PermissionGuard/raw/refs/heads/main/releases/PermissionGuard-v1.0.apk). Verify its SHA-256 with [`PermissionGuard-v1.0.apk.sha256`](https://github.com/usmanfa60/PermissionGuard/blob/main/releases/PermissionGuard-v1.0.apk.sha256). This debug-signed build is for direct installation and testing; it is not a Play Store release.
+Download the v1.1 sideload APK from the [PermissionGuard website](https://magenta-cat-dee2b1.netlify.app/downloads/PermissionGuard-v1.1.apk) or the public GitHub mirror at [`releases/PermissionGuard-v1.1.apk`](https://github.com/usmanfa60/PermissionGuard/raw/refs/heads/main/releases/PermissionGuard-v1.1.apk). Verify its SHA-256 with [`PermissionGuard-v1.1.apk.sha256`](https://github.com/usmanfa60/PermissionGuard/blob/main/releases/PermissionGuard-v1.1.apk.sha256). This debug-signed build is for direct installation and testing; it is not a Play Store release.
 
-## Mobile v1.0 features
+## Mobile v1.1 features
 
 - Select one APK through Android's document picker; no broad storage permission is requested.
 - Copy it into app-private cache with a 512 MB limit, validate the ZIP signature, calculate SHA-256, and remove the temporary copy after analysis.
 - Read package label, package ID, version, min/target SDK, requested permissions, selected components, debug/backup/cleartext flags, and signer-certificate fingerprint metadata through Android's package parser.
 - Explain declared permissions with the project's permission catalog, rule-based risk indicators, exported-component review, and JSON report export.
-- Run locally without `INTERNET`, APK installation, or APK execution.
+- Scan APKs locally without installing or executing them. The optional catalog refresh uses HTTPS to download only the public permission catalog; APK files and scan reports are never sent.
 
-The app labels unknown permissions as unknown/custom. The risk score is a bounded heuristic, not a malware verdict. A signer fingerprint is metadata; the app does not validate APK signature trust. Mobile v1.0 does not include desktop features such as DEX/string scanning, dynamic analysis, account management, scan-history database, comparison, or PDF/CSV reports.
+The app labels unknown permissions as unknown/custom. The risk score is a bounded heuristic, not a malware verdict. A signer fingerprint is metadata; the app does not validate APK signature trust. Mobile v1.1 does not include desktop features such as DEX/string scanning, dynamic analysis, account management, scan-history database, comparison, or PDF/CSV reports.
 
 ## Build
 

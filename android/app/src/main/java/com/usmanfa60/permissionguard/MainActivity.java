@@ -24,8 +24,13 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.HashMap;
@@ -38,6 +43,9 @@ import java.util.concurrent.Executors;
 public final class MainActivity extends Activity {
     private static final int REQUEST_PICK_APK = 100;
     private static final int REQUEST_EXPORT_REPORT = 101;
+    private static final String CATALOG_URL = "https://raw.githubusercontent.com/usmanfa60/PermissionGuard/refs/heads/main/data/permission_catalog.json";
+    private static final String CATALOG_CACHE_NAME = "permission_catalog_cache.json";
+    private static final int MAX_CATALOG_SIZE_BYTES = 512 * 1024;
     private static final int COLOR_BG = Color.rgb(11, 18, 32);
     private static final int COLOR_PANEL = Color.rgb(17, 27, 44);
     private static final int COLOR_CARD = Color.rgb(21, 34, 53);
@@ -58,9 +66,12 @@ public final class MainActivity extends Activity {
     private LinearLayout content;
     private LinearLayout resultsContainer;
     private TextView statusText;
+    private TextView catalogStatus;
     private ProgressBar progressBar;
     private Button scanButton;
+    private Button catalogButton;
     private ApkReport latestReport;
+    private String catalogStatusMessage = "Using the permission catalog bundled with this app.";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -109,6 +120,12 @@ public final class MainActivity extends Activity {
         scanButton = makeButton("Select an APK to analyze", COLOR_GREEN, COLOR_BG);
         scanButton.setOnClickListener(view -> openApkPicker());
         content.addView(scanButton, matchWrap());
+        addSpace(8);
+        catalogButton = makeButton("Refresh permission catalog online", COLOR_PANEL, COLOR_TEXT);
+        catalogButton.setOnClickListener(view -> refreshPermissionCatalogOnline());
+        content.addView(catalogButton, matchWrap());
+        addSpace(5);
+        catalogStatus = addText(content, catalogStatusMessage, 11, COLOR_MUTED, false, 0);
         addSpace(12);
         progressBar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
         progressBar.setIndeterminate(true);
@@ -123,7 +140,8 @@ public final class MainActivity extends Activity {
         addSpace(6);
         addText(privacyNotice,
                 "The APK is copied to private temporary storage, inspected locally, then removed. "
-                        + "PermissionGuard does not install or run it and has no network permission.",
+                        + "APK contents are never uploaded. The optional HTTPS refresh downloads only "
+                        + "the permission catalog from the public project repository.",
                 13, COLOR_MUTED, false, 0);
         content.addView(privacyNotice, matchWrap());
 
@@ -138,14 +156,14 @@ public final class MainActivity extends Activity {
         addText(limits, "STATIC ANALYSIS LIMITS", 11, COLOR_AMBER, true, 1);
         addSpace(6);
         addText(limits,
-                "Version 1.0 reviews package metadata and selected manifest indicators. "
+                "Version 1.1 reviews package metadata and selected manifest indicators. "
                         + "It does not inspect runtime behavior or prove that an APK is safe. "
                         + "Declared permissions are not proof that access was granted or used.",
                 12, COLOR_MUTED, false, 0);
         content.addView(limits, matchWrap());
 
         addSpace(20);
-        TextView footer = addText(content, "PermissionGuard v1.0  ·  Offline  ·  MIT License",
+        TextView footer = addText(content, "PermissionGuard v1.1  ·  Local scan  ·  Online catalog  ·  MIT License",
                 11, COLOR_MUTED, false, 1);
         footer.setGravity(Gravity.CENTER);
     }
@@ -163,7 +181,7 @@ public final class MainActivity extends Activity {
 
         LinearLayout brandText = column();
         TextView name = addText(brandText, "PermissionGuard", 15, COLOR_TEXT, true, 0);
-        TextView edition = addText(brandText, "ANDROID  ·  VERSION 1.0", 9, COLOR_MUTED, true, 0);
+        TextView edition = addText(brandText, "ANDROID  ·  VERSION 1.1", 9, COLOR_MUTED, true, 0);
         edition.setLetterSpacing(0.08f);
         LinearLayout.LayoutParams brandParams = new LinearLayout.LayoutParams(0,
                 LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
@@ -171,7 +189,7 @@ public final class MainActivity extends Activity {
         header.addView(brandText, brandParams);
 
         TextView offline = new TextView(this);
-        offline.setText("●  OFFLINE");
+        offline.setText("●  LOCAL SCANS");
         offline.setTextColor(COLOR_GREEN);
         offline.setTextSize(10);
         offline.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
@@ -426,7 +444,7 @@ public final class MainActivity extends Activity {
         addSpace(box, 8);
         if (report.findings.isEmpty()) {
             addText(box,
-                    "No indicators matched the mobile v1.0 rules. This is not a safety guarantee.",
+                    "No indicators matched the mobile v1.1 rules. This is not a safety guarantee.",
                     12, COLOR_MUTED, false, 0);
             return box;
         }
@@ -488,7 +506,7 @@ public final class MainActivity extends Activity {
         Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
         intent.addCategory(Intent.CATEGORY_OPENABLE);
         intent.setType("application/json");
-        intent.putExtra(Intent.EXTRA_TITLE, base + "_PermissionGuard_v1.0.json");
+        intent.putExtra(Intent.EXTRA_TITLE, base + "_PermissionGuard_v1.1.json");
         startActivityForResult(intent, REQUEST_EXPORT_REPORT);
     }
 
@@ -583,21 +601,145 @@ public final class MainActivity extends Activity {
     }
 
     private void loadPermissionCatalog() {
-        try (InputStream input = getAssets().open("permission_catalog.json");
-             ByteArrayOutputStream output = new ByteArrayOutputStream()) {
-            byte[] buffer = new byte[8192];
-            int count;
-            while ((count = input.read(buffer)) != -1) output.write(buffer, 0, count);
-            JSONArray entries = new JSONArray(output.toString("UTF-8"));
-            for (int i = 0; i < entries.length(); i++) {
-                JSONObject entry = entries.optJSONObject(i);
-                if (entry != null) {
-                    String name = entry.optString("name", "");
-                    if (!name.isEmpty()) permissionCatalog.put(name, entry);
-                }
-            }
+        try (InputStream input = openFileInput(CATALOG_CACHE_NAME)) {
+            JSONArray cached = validateCatalog(readCatalogText(input));
+            int count = applyPermissionCatalog(cached);
+            catalogStatusMessage = "Using saved online catalog (" + count + " permissions).";
+            return;
         } catch (Exception ignored) {
-            // Unknown permissions remain clearly labeled if the catalog cannot be read.
+            // Missing or invalid cache falls back to the bundled catalog.
+        }
+
+        try (InputStream input = getAssets().open("permission_catalog.json")) {
+            int count = applyPermissionCatalog(validateCatalog(readCatalogText(input)));
+            catalogStatusMessage = "Using bundled catalog (" + count + " permissions).";
+        } catch (Exception ignored) {
+            catalogStatusMessage = "Catalog unavailable; unknown permissions will be labeled.";
+        }
+    }
+
+    private void refreshPermissionCatalogOnline() {
+        catalogButton.setEnabled(false);
+        catalogButton.setText("Refreshing catalog...");
+        catalogStatus.setText("Connecting over HTTPS. APK files are not sent.");
+
+        executor.execute(() -> {
+            try {
+                String json = fetchOnlineCatalog();
+                JSONArray entries = validateCatalog(json);
+                String cacheMessage;
+                try {
+                    writeCatalogCache(json);
+                    cacheMessage = "saved on this device.";
+                } catch (IOException cacheError) {
+                    cacheMessage = "available for this session; local cache could not be saved.";
+                }
+                final String persistenceMessage = cacheMessage;
+                mainHandler.post(() -> {
+                    int count = applyPermissionCatalog(entries);
+                    catalogStatus.setText("Updated from the public project repository; " + count
+                            + " permissions " + persistenceMessage);
+                    catalogButton.setEnabled(true);
+                    catalogButton.setText("Refresh permission catalog online");
+                });
+            } catch (Exception ex) {
+                String detail = ex.getMessage();
+                if (detail == null || detail.trim().isEmpty()) detail = "Connection unavailable.";
+                final String message = detail;
+                mainHandler.post(() -> {
+                    catalogStatus.setText("Update failed; the current local catalog is still in use. "
+                            + message);
+                    catalogButton.setEnabled(true);
+                    catalogButton.setText("Refresh permission catalog online");
+                });
+            }
+        });
+    }
+
+    private String fetchOnlineCatalog() throws IOException, JSONException {
+        URL url = new URL(CATALOG_URL);
+        if (!"https".equalsIgnoreCase(url.getProtocol())
+                || !"raw.githubusercontent.com".equalsIgnoreCase(url.getHost())) {
+            throw new IOException("Catalog URL must use the approved HTTPS host.");
+        }
+
+        HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+        connection.setConnectTimeout(10000);
+        connection.setReadTimeout(10000);
+        connection.setInstanceFollowRedirects(false);
+        connection.setRequestMethod("GET");
+        connection.setRequestProperty("Accept", "application/json");
+        connection.setRequestProperty("User-Agent", "PermissionGuard-Android/1.1");
+        try {
+            int responseCode = connection.getResponseCode();
+            URL finalUrl = connection.getURL();
+            if (!"https".equalsIgnoreCase(finalUrl.getProtocol())
+                    || !"raw.githubusercontent.com".equalsIgnoreCase(finalUrl.getHost())) {
+                throw new IOException("Catalog redirect left the approved HTTPS host.");
+            }
+            if (responseCode != HttpURLConnection.HTTP_OK) {
+                throw new IOException("Catalog server returned HTTP " + responseCode + ".");
+            }
+            long length = connection.getContentLengthLong();
+            if (length > MAX_CATALOG_SIZE_BYTES) {
+                throw new IOException("Permission catalog is larger than the allowed size.");
+            }
+            try (InputStream input = connection.getInputStream()) {
+                return readCatalogText(input);
+            }
+        } finally {
+            connection.disconnect();
+        }
+    }
+
+    private String readCatalogText(InputStream input) throws IOException {
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        byte[] buffer = new byte[8192];
+        int total = 0;
+        int count;
+        while ((count = input.read(buffer)) != -1) {
+            total += count;
+            if (total > MAX_CATALOG_SIZE_BYTES) {
+                throw new IOException("Permission catalog is larger than the allowed size.");
+            }
+            output.write(buffer, 0, count);
+        }
+        return new String(output.toByteArray(), StandardCharsets.UTF_8);
+    }
+
+    private JSONArray validateCatalog(String json) throws JSONException {
+        JSONArray entries = new JSONArray(json);
+        if (entries.length() == 0 || entries.length() > 10000) {
+            throw new JSONException("Permission catalog has an invalid entry count.");
+        }
+        for (int i = 0; i < entries.length(); i++) {
+            JSONObject entry = entries.optJSONObject(i);
+            String name = entry == null ? "" : entry.optString("name", "").trim();
+            if (name.isEmpty() || name.length() > 256) {
+                throw new JSONException("Permission catalog contains an invalid entry.");
+            }
+        }
+        return entries;
+    }
+
+    private int applyPermissionCatalog(JSONArray entries) {
+        Map<String, JSONObject> updated = new HashMap<>();
+        for (int i = 0; i < entries.length(); i++) {
+            JSONObject entry = entries.optJSONObject(i);
+            if (entry == null) continue;
+            String name = entry.optString("name", "").trim();
+            if (!name.isEmpty()) updated.put(name, entry);
+        }
+        permissionCatalog.clear();
+        permissionCatalog.putAll(updated);
+        return permissionCatalog.size();
+    }
+
+    private void writeCatalogCache(String json) throws IOException {
+        try (FileOutputStream output = openFileOutput(CATALOG_CACHE_NAME, MODE_PRIVATE)) {
+            output.write(json.getBytes(StandardCharsets.UTF_8));
+            output.flush();
+            output.getFD().sync();
         }
     }
 
