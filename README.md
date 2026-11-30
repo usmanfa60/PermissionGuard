@@ -25,6 +25,10 @@ Set-ExecutionPolicy -Scope Process Bypass
 
 On first run, create a local administrator account. No default credentials are shipped. See [INSTALLATION.md](INSTALLATION.md) and [USER_GUIDE.md](USER_GUIDE.md).
 
+## Project website (Netlify)
+
+The static project page is in `site/`. Netlify reads the publish directory from `netlify.toml`; there is no build command. To host it, import `usmanfa60/PermissionGuard` from GitHub in Netlify and deploy the `main` branch. Netlify will publish the page and redeploy it when the branch changes. The site describes and links to the Windows desktop app; APK analysis runs locally in the app, not in the browser.
+
 ## Project layout
 
 ```text
