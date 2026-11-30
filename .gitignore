@@ -18,3 +18,4 @@ reports/*
 screenshots/*
 !screenshots/.gitkeep
 !screenshots/README.md
+.netlify/
