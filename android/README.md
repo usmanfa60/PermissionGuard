@@ -2,7 +2,7 @@
 
 PermissionGuard Android is a native Android companion for the Windows APK analyzer. It is a separate mobile application, not a conversion of the PySide6 desktop interface.
 
-The v1.0 sideload APK is published at [`releases/PermissionGuard-v1.0.apk`](https://github.com/usmanfa60/PermissionGuard/raw/refs/heads/main/releases/PermissionGuard-v1.0.apk). Verify its SHA-256 with [`PermissionGuard-v1.0.apk.sha256`](https://github.com/usmanfa60/PermissionGuard/blob/main/releases/PermissionGuard-v1.0.apk.sha256). This debug-signed build is for direct installation and testing; it is not a Play Store release.
+Download the v1.0 sideload APK from the [PermissionGuard website](https://magenta-cat-dee2b1.netlify.app/downloads/PermissionGuard-v1.0.apk) or the public GitHub mirror at [`releases/PermissionGuard-v1.0.apk`](https://github.com/usmanfa60/PermissionGuard/raw/refs/heads/main/releases/PermissionGuard-v1.0.apk). Verify its SHA-256 with [`PermissionGuard-v1.0.apk.sha256`](https://github.com/usmanfa60/PermissionGuard/blob/main/releases/PermissionGuard-v1.0.apk.sha256). This debug-signed build is for direct installation and testing; it is not a Play Store release.
 
 ## Mobile v1.0 features
 
