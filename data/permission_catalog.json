@@ -1,0 +1,1222 @@
+[
+  {
+    "name": "android.permission.CAMERA",
+    "title": "Camera",
+    "category": "Camera and microphone",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with camera and microphone. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.RECORD_AUDIO",
+    "title": "Record Audio",
+    "category": "Camera and microphone",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with camera and microphone. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.CAPTURE_AUDIO_OUTPUT",
+    "title": "Capture Audio Output",
+    "category": "Camera and microphone",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with camera and microphone. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.ACCESS_FINE_LOCATION",
+    "title": "Access Fine Location",
+    "category": "Location",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with location. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.ACCESS_COARSE_LOCATION",
+    "title": "Access Coarse Location",
+    "category": "Location",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with location. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.ACCESS_BACKGROUND_LOCATION",
+    "title": "Access Background Location",
+    "category": "Location",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with location. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.ACCESS_LOCATION_EXTRA_COMMANDS",
+    "title": "Access Location Extra Commands",
+    "category": "Location",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with location. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.ACCESS_MOCK_LOCATION",
+    "title": "Access Mock Location",
+    "category": "Location",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with location. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.READ_CONTACTS",
+    "title": "Read Contacts",
+    "category": "Contacts and calendar",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with contacts and calendar. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.WRITE_CONTACTS",
+    "title": "Write Contacts",
+    "category": "Contacts and calendar",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with contacts and calendar. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.GET_ACCOUNTS",
+    "title": "Get Accounts",
+    "category": "Contacts and calendar",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with contacts and calendar. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.READ_CALENDAR",
+    "title": "Read Calendar",
+    "category": "Contacts and calendar",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with contacts and calendar. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.WRITE_CALENDAR",
+    "title": "Write Calendar",
+    "category": "Contacts and calendar",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with contacts and calendar. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.READ_SMS",
+    "title": "Read Sms",
+    "category": "Messaging and calls",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with messaging and calls. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.SEND_SMS",
+    "title": "Send Sms",
+    "category": "Messaging and calls",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with messaging and calls. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.RECEIVE_SMS",
+    "title": "Receive Sms",
+    "category": "Messaging and calls",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with messaging and calls. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.RECEIVE_MMS",
+    "title": "Receive Mms",
+    "category": "Messaging and calls",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with messaging and calls. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.RECEIVE_WAP_PUSH",
+    "title": "Receive Wap Push",
+    "category": "Messaging and calls",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with messaging and calls. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.READ_CALL_LOG",
+    "title": "Read Call Log",
+    "category": "Messaging and calls",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with messaging and calls. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.WRITE_CALL_LOG",
+    "title": "Write Call Log",
+    "category": "Messaging and calls",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with messaging and calls. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.PROCESS_OUTGOING_CALLS",
+    "title": "Process Outgoing Calls",
+    "category": "Messaging and calls",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with messaging and calls. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.READ_PHONE_STATE",
+    "title": "Read Phone State",
+    "category": "Messaging and calls",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with messaging and calls. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.READ_PHONE_NUMBERS",
+    "title": "Read Phone Numbers",
+    "category": "Messaging and calls",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with messaging and calls. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.READ_BASIC_PHONE_STATE",
+    "title": "Read Basic Phone State",
+    "category": "Messaging and calls",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with messaging and calls. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.CALL_PHONE",
+    "title": "Call Phone",
+    "category": "Messaging and calls",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with messaging and calls. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.ANSWER_PHONE_CALLS",
+    "title": "Answer Phone Calls",
+    "category": "Messaging and calls",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with messaging and calls. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.ADD_VOICEMAIL",
+    "title": "Add Voicemail",
+    "category": "Messaging and calls",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with messaging and calls. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.USE_SIP",
+    "title": "Use Sip",
+    "category": "Messaging and calls",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with messaging and calls. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.READ_EXTERNAL_STORAGE",
+    "title": "Read External Storage",
+    "category": "Storage and media",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with storage and media. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.WRITE_EXTERNAL_STORAGE",
+    "title": "Write External Storage",
+    "category": "Storage and media",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with storage and media. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.MANAGE_EXTERNAL_STORAGE",
+    "title": "Manage External Storage",
+    "category": "Storage and media",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with storage and media. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.READ_MEDIA_IMAGES",
+    "title": "Read Media Images",
+    "category": "Storage and media",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with storage and media. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.READ_MEDIA_VIDEO",
+    "title": "Read Media Video",
+    "category": "Storage and media",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with storage and media. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.READ_MEDIA_AUDIO",
+    "title": "Read Media Audio",
+    "category": "Storage and media",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with storage and media. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+    "title": "Read Media Visual User Selected",
+    "category": "Storage and media",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with storage and media. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.ACCESS_MEDIA_LOCATION",
+    "title": "Access Media Location",
+    "category": "Storage and media",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with storage and media. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.INTERNET",
+    "title": "Internet",
+    "category": "Network and connectivity",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with network and connectivity. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.ACCESS_NETWORK_STATE",
+    "title": "Access Network State",
+    "category": "Network and connectivity",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with network and connectivity. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.ACCESS_WIFI_STATE",
+    "title": "Access Wifi State",
+    "category": "Network and connectivity",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with network and connectivity. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.CHANGE_WIFI_STATE",
+    "title": "Change Wifi State",
+    "category": "Network and connectivity",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with network and connectivity. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.CHANGE_NETWORK_STATE",
+    "title": "Change Network State",
+    "category": "Network and connectivity",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with network and connectivity. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.BLUETOOTH",
+    "title": "Bluetooth",
+    "category": "Network and connectivity",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with network and connectivity. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.BLUETOOTH_ADMIN",
+    "title": "Bluetooth Admin",
+    "category": "Network and connectivity",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with network and connectivity. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.BLUETOOTH_CONNECT",
+    "title": "Bluetooth Connect",
+    "category": "Network and connectivity",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with network and connectivity. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.BLUETOOTH_SCAN",
+    "title": "Bluetooth Scan",
+    "category": "Network and connectivity",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with network and connectivity. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.BLUETOOTH_ADVERTISE",
+    "title": "Bluetooth Advertise",
+    "category": "Network and connectivity",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with network and connectivity. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.NEARBY_WIFI_DEVICES",
+    "title": "Nearby Wifi Devices",
+    "category": "Network and connectivity",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with network and connectivity. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.NFC",
+    "title": "Nfc",
+    "category": "Network and connectivity",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with network and connectivity. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.POST_NOTIFICATIONS",
+    "title": "Post Notifications",
+    "category": "Notifications and sensors",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with notifications and sensors. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.ACCESS_NOTIFICATION_POLICY",
+    "title": "Access Notification Policy",
+    "category": "Notifications and sensors",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with notifications and sensors. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.VIBRATE",
+    "title": "Vibrate",
+    "category": "Notifications and sensors",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with notifications and sensors. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.BODY_SENSORS",
+    "title": "Body Sensors",
+    "category": "Notifications and sensors",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with notifications and sensors. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.BODY_SENSORS_BACKGROUND",
+    "title": "Body Sensors Background",
+    "category": "Notifications and sensors",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with notifications and sensors. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.ACTIVITY_RECOGNITION",
+    "title": "Activity Recognition",
+    "category": "Notifications and sensors",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with notifications and sensors. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.SCHEDULE_EXACT_ALARM",
+    "title": "Schedule Exact Alarm",
+    "category": "Notifications and sensors",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with notifications and sensors. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.USE_EXACT_ALARM",
+    "title": "Use Exact Alarm",
+    "category": "Notifications and sensors",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with notifications and sensors. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.USE_BIOMETRIC",
+    "title": "Use Biometric",
+    "category": "Notifications and sensors",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with notifications and sensors. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.USE_FINGERPRINT",
+    "title": "Use Fingerprint",
+    "category": "Notifications and sensors",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with notifications and sensors. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.QUERY_ALL_PACKAGES",
+    "title": "Query All Packages",
+    "category": "Applications and device access",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with applications and device access. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.REQUEST_INSTALL_PACKAGES",
+    "title": "Request Install Packages",
+    "category": "Applications and device access",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with applications and device access. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.REQUEST_DELETE_PACKAGES",
+    "title": "Request Delete Packages",
+    "category": "Applications and device access",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with applications and device access. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.SYSTEM_ALERT_WINDOW",
+    "title": "System Alert Window",
+    "category": "Applications and device access",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with applications and device access. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.PACKAGE_USAGE_STATS",
+    "title": "Package Usage Stats",
+    "category": "Applications and device access",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with applications and device access. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.GET_TASKS",
+    "title": "Get Tasks",
+    "category": "Applications and device access",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with applications and device access. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.KILL_BACKGROUND_PROCESSES",
+    "title": "Kill Background Processes",
+    "category": "Applications and device access",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with applications and device access. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.REORDER_TASKS",
+    "title": "Reorder Tasks",
+    "category": "Applications and device access",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with applications and device access. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.RECEIVE_BOOT_COMPLETED",
+    "title": "Receive Boot Completed",
+    "category": "Boot and background",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with boot and background. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.WAKE_LOCK",
+    "title": "Wake Lock",
+    "category": "Boot and background",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with boot and background. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.FOREGROUND_SERVICE",
+    "title": "Foreground Service",
+    "category": "Boot and background",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with boot and background. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.FOREGROUND_SERVICE_CAMERA",
+    "title": "Foreground Service Camera",
+    "category": "Boot and background",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with boot and background. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.FOREGROUND_SERVICE_MICROPHONE",
+    "title": "Foreground Service Microphone",
+    "category": "Boot and background",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with boot and background. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.FOREGROUND_SERVICE_LOCATION",
+    "title": "Foreground Service Location",
+    "category": "Boot and background",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with boot and background. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+    "title": "Foreground Service Data Sync",
+    "category": "Boot and background",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with boot and background. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.RECEIVE_USER_PRESENT",
+    "title": "Receive User Present",
+    "category": "Boot and background",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with boot and background. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.AUTHENTICATE_ACCOUNTS",
+    "title": "Authenticate Accounts",
+    "category": "Accounts and authentication",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with accounts and authentication. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.MANAGE_ACCOUNTS",
+    "title": "Manage Accounts",
+    "category": "Accounts and authentication",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with accounts and authentication. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.USE_CREDENTIALS",
+    "title": "Use Credentials",
+    "category": "Accounts and authentication",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with accounts and authentication. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.GET_ACCOUNTS_PRIVILEGED",
+    "title": "Get Accounts Privileged",
+    "category": "Accounts and authentication",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with accounts and authentication. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.CHANGE_CONFIGURATION",
+    "title": "Change Configuration",
+    "category": "System and administration",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with system and administration. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.SET_TIME",
+    "title": "Set Time",
+    "category": "System and administration",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with system and administration. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.SET_TIME_ZONE",
+    "title": "Set Time Zone",
+    "category": "System and administration",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with system and administration. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.WRITE_SETTINGS",
+    "title": "Write Settings",
+    "category": "System and administration",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with system and administration. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.WRITE_SECURE_SETTINGS",
+    "title": "Write Secure Settings",
+    "category": "System and administration",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with system and administration. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.DUMP",
+    "title": "Dump",
+    "category": "System and administration",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with system and administration. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.BIND_ACCESSIBILITY_SERVICE",
+    "title": "Bind Accessibility Service",
+    "category": "Accessibility and input",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with accessibility and input. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.BIND_INPUT_METHOD",
+    "title": "Bind Input Method",
+    "category": "Accessibility and input",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with accessibility and input. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE",
+    "title": "Bind Notification Listener Service",
+    "category": "Accessibility and input",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with accessibility and input. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.BIND_DEVICE_ADMIN",
+    "title": "Bind Device Admin",
+    "category": "Accessibility and input",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with accessibility and input. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.BIND_VPN_SERVICE",
+    "title": "Bind Vpn Service",
+    "category": "Accessibility and input",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with accessibility and input. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.BIND_WALLPAPER",
+    "title": "Bind Wallpaper",
+    "category": "Accessibility and input",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with accessibility and input. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.BIND_APPWIDGET",
+    "title": "Bind Appwidget",
+    "category": "Accessibility and input",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with accessibility and input. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.BIND_AUTOFILL_SERVICE",
+    "title": "Bind Autofill Service",
+    "category": "Accessibility and input",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with accessibility and input. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.BIND_CHOOSER_TARGET_SERVICE",
+    "title": "Bind Chooser Target Service",
+    "category": "Accessibility and input",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with accessibility and input. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.BIND_JOB_SERVICE",
+    "title": "Bind Job Service",
+    "category": "Accessibility and input",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with accessibility and input. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.BIND_PRINT_SERVICE",
+    "title": "Bind Print Service",
+    "category": "Accessibility and input",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with accessibility and input. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.BIND_QUICK_SETTINGS_TILE",
+    "title": "Bind Quick Settings Tile",
+    "category": "Accessibility and input",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with accessibility and input. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.BIND_NFC_SERVICE",
+    "title": "Bind Nfc Service",
+    "category": "Accessibility and input",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with accessibility and input. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.BIND_REMOTEVIEWS",
+    "title": "Bind Remoteviews",
+    "category": "Accessibility and input",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with accessibility and input. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.BIND_TEXT_SERVICE",
+    "title": "Bind Text Service",
+    "category": "Accessibility and input",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with accessibility and input. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.BIND_VOICE_INTERACTION",
+    "title": "Bind Voice Interaction",
+    "category": "Accessibility and input",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with accessibility and input. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.BIND_VR_LISTENER_SERVICE",
+    "title": "Bind Vr Listener Service",
+    "category": "Accessibility and input",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with accessibility and input. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.FLASHLIGHT",
+    "title": "Flashlight",
+    "category": "Other platform access",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with other platform access. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.READ_SYNC_SETTINGS",
+    "title": "Read Sync Settings",
+    "category": "Other platform access",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with other platform access. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.WRITE_SYNC_SETTINGS",
+    "title": "Write Sync Settings",
+    "category": "Other platform access",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with other platform access. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.READ_SYNC_STATS",
+    "title": "Read Sync Stats",
+    "category": "Other platform access",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with other platform access. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.SET_WALLPAPER",
+    "title": "Set Wallpaper",
+    "category": "Other platform access",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with other platform access. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.MANAGE_OWN_CALLS",
+    "title": "Manage Own Calls",
+    "category": "Other platform access",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with other platform access. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS",
+    "title": "Request Ignore Battery Optimizations",
+    "category": "Other platform access",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with other platform access. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.REQUEST_COMPANION_RUN_IN_BACKGROUND",
+    "title": "Request Companion Run In Background",
+    "category": "Other platform access",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with other platform access. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.GET_PACKAGE_SIZE",
+    "title": "Get Package Size",
+    "category": "Other platform access",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with other platform access. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.PERSISTENT_ACTIVITY",
+    "title": "Persistent Activity",
+    "category": "Other platform access",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with other platform access. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.EXPAND_STATUS_BAR",
+    "title": "Expand Status Bar",
+    "category": "Other platform access",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with other platform access. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.REQUEST_PASSWORD_COMPLEXITY",
+    "title": "Request Password Complexity",
+    "category": "Additional platform access",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with additional platform access. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.BIND_CALL_REDIRECTION_SERVICE",
+    "title": "Bind Call Redirection Service",
+    "category": "Additional platform access",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with additional platform access. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.BIND_CARRIER_MESSAGING_CLIENT_SERVICE",
+    "title": "Bind Carrier Messaging Client Service",
+    "category": "Additional platform access",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with additional platform access. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.BIND_CARRIER_MESSAGING_SERVICE",
+    "title": "Bind Carrier Messaging Service",
+    "category": "Additional platform access",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with additional platform access. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.BIND_CONTROLS",
+    "title": "Bind Controls",
+    "category": "Additional platform access",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with additional platform access. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.BIND_INCALL_SERVICE",
+    "title": "Bind Incall Service",
+    "category": "Additional platform access",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with additional platform access. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.BIND_MIDI_DEVICE_SERVICE",
+    "title": "Bind Midi Device Service",
+    "category": "Additional platform access",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with additional platform access. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.BIND_QUICK_ACCESS_WALLET_SERVICE",
+    "title": "Bind Quick Access Wallet Service",
+    "category": "Additional platform access",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with additional platform access. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.BIND_SCREENING_SERVICE",
+    "title": "Bind Screening Service",
+    "category": "Additional platform access",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with additional platform access. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  },
+  {
+    "name": "android.permission.BIND_TELECOM_CONNECTION_SERVICE",
+    "title": "Bind Telecom Connection Service",
+    "category": "Additional platform access",
+    "protection_level": "Varies by permission and Android version; consult the linked Android reference",
+    "description": "Android platform permission associated with additional platform access. Static declaration alone does not establish that access was granted or used.",
+    "risk": "Context dependent",
+    "recommendation": "Check necessity, runtime grant status, Android version behavior, and the app feature that uses it.",
+    "reference": "https://developer.android.com/reference/android/Manifest.permission"
+  }
+]

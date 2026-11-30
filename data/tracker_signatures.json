@@ -1,0 +1,19 @@
+{
+  "version": "1.0",
+  "updated": "2026-11-30",
+  "signatures": [
+    {
+      "id": "appsflyer",
+      "package_prefix": "com.appsflyer.",
+      "category": "Attribution and install analytics",
+      "reference": "https://dev.appsflyer.com/hc/docs/android-sdk-reference"
+    },
+    {
+      "id": "adjust",
+      "package_prefix": "com.adjust.sdk.",
+      "category": "Attribution and event analytics",
+      "reference": "https://dev.adjust.com/en/sdk/android/"
+    }
+  ],
+  "note": "A package-prefix match is a possible embedded SDK indicator, not proof of data collection or transmission. Package shading, obfuscation, and version changes can cause false positives or misses."
+}

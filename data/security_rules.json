@@ -1,0 +1,10 @@
+{
+  "version": "1.0",
+  "scope": "Static rules evaluate declared APK metadata and bounded embedded strings only.",
+  "rules": [
+    {"id": "CFG-DEBUG", "severity": "High", "source": "AndroidManifest.xml", "reference": "https://developer.android.com/guide/topics/manifest/application-element#debug"},
+    {"id": "CFG-CLEARTEXT", "severity": "Medium", "source": "AndroidManifest.xml", "reference": "https://developer.android.com/guide/topics/manifest/application-element#usesCleartextTraffic"},
+    {"id": "CFG-OLD-TARGET", "severity": "Medium", "source": "targetSdkVersion", "reference": "https://developer.android.com/google/play/requirements/target-sdk"},
+    {"id": "CFG-BACKUP", "severity": "Informational", "source": "AndroidManifest.xml", "reference": "https://developer.android.com/guide/topics/manifest/application-element#allowBackup"}
+  ]
+}

@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "permissionguard"
+version = "0.1.0"
+description = "Offline-first Android APK static analysis desktop application"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "PySide6-Essentials>=6.7,<7",
+  "androguard>=4.1,<5",
+  "SQLAlchemy>=2.0,<3",
+  "argon2-cffi>=23.1,<26",
+  "pydantic>=2.7,<3",
+  "platformdirs>=4.2,<5",
+  "cryptography>=42,<47",
+  "reportlab>=4.2,<6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9", "pytest-qt>=4.4,<5", "ruff>=0.6,<1", "bandit>=1.7,<2", "pyinstaller>=6.10,<7"]
+
+[project.scripts]
+permissionguard = "permissionguard.app:main"
+
+[tool.setuptools.packages.find]
+include = ["permissionguard*"]
+
+[tool.setuptools.package-data]
+permissionguard = ["data/*.json"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+ignore = ["E701", "E702"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
