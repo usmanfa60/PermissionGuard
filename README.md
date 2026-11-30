@@ -1,6 +1,6 @@
 # PermissionGuard
 
-**PermissionGuard - Intelligent Android Application Permission, Privacy and Security Risk Analysis System** is an offline-first Windows desktop application for evidence-based static review of Android APK files. It never installs or executes an APK and makes no network requests during analysis.
+**PermissionGuard - Intelligent Android Application Permission, Privacy and Security Risk Analysis System** includes an offline-first Windows desktop analyzer and a native Android companion for evidence-based static review of APK files. Neither edition installs or executes the APK under review or uploads it for analysis.
 
 ## Included features
 
@@ -25,9 +25,13 @@ Set-ExecutionPolicy -Scope Process Bypass
 
 On first run, create a local administrator account. No default credentials are shipped. See [INSTALLATION.md](INSTALLATION.md) and [USER_GUIDE.md](USER_GUIDE.md).
 
+## Android mobile edition
+
+Download the installable **[PermissionGuard Android v1.0 APK](https://github.com/usmanfa60/PermissionGuard/raw/refs/heads/main/releases/PermissionGuard-v1.0.apk)** (Android 8.0+). The v1.0 APK is a debug-signed sideload/testing build, not a Play Store release. It scans selected APK metadata locally and exports a JSON report. It has a smaller feature set than the Windows desktop analyzer; see [the Android build and scope notes](android/README.md).
+
 ## Project website (Netlify)
 
-The static project page is in `site/`. Netlify reads the publish directory from `netlify.toml`; there is no build command. To host it, import `usmanfa60/PermissionGuard` from GitHub in Netlify and deploy the `main` branch. Netlify will publish the page and redeploy it when the branch changes. The site describes and links to the Windows desktop app; APK analysis runs locally in the app, not in the browser.
+The static project page is deployed at [magenta-cat-dee2b1.netlify.app](https://magenta-cat-dee2b1.netlify.app/). Netlify reads the publish directory from `netlify.toml`; there is no build command. The page links to both desktop and Android editions; APK analysis runs locally in the apps, not in the browser. The APK is also available directly from the public GitHub repository above.
 
 ## Project layout
 

@@ -13,6 +13,9 @@ build/
 .env
 *.zip
 *.egg-info/
+.gradle/
+local.properties
+.idea/
 reports/*
 !reports/.gitkeep
 screenshots/*

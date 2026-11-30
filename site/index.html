@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b1220">
-    <meta name="description" content="PermissionGuard is an offline-first Windows desktop tool for evidence-based static review of Android APK permissions and security indicators.">
+    <meta name="description" content="PermissionGuard is an offline-first Android and Windows tool for evidence-based static review of Android APK permissions and security indicators.">
     <title>PermissionGuard — Android APK Static Analysis</title>
     <link rel="stylesheet" href="/styles.css">
   </head>
@@ -18,6 +18,7 @@
       <nav aria-label="Main navigation">
         <a href="#capabilities">Capabilities</a>
         <a href="#how-it-works">How it works</a>
+        <a href="#android">Android APK</a>
         <a href="#get-started">Get started</a>
         <a class="nav-github" href="https://github.com/usmanfa60/PermissionGuard" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
@@ -30,10 +31,11 @@
           <h1>See what an Android app <span>declares</span> before you install it.</h1>
           <p class="hero-lede">PermissionGuard reviews APK manifests, requested permissions, selected package indicators, and signing-certificate metadata. Files stay on your computer during analysis.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="https://github.com/usmanfa60/PermissionGuard/archive/refs/heads/main.zip">Download source ZIP <span aria-hidden="true">↓</span></a>
+            <a class="button button-primary" href="https://github.com/usmanfa60/PermissionGuard/raw/refs/heads/main/releases/PermissionGuard-v1.0.apk">Download Android APK v1.0 <span aria-hidden="true">↓</span></a>
+            <a class="button button-secondary" href="https://github.com/usmanfa60/PermissionGuard/archive/refs/heads/main.zip">Download source ZIP <span aria-hidden="true">↓</span></a>
             <a class="button button-secondary" href="https://github.com/usmanfa60/PermissionGuard" target="_blank" rel="noopener noreferrer">Explore the source <span aria-hidden="true">↗</span></a>
           </div>
-          <p class="hero-note">A Python desktop application for Windows. This page documents the project; analysis runs in the desktop app.</p>
+          <p class="hero-note">Choose the Android APK for phones or the Windows source for desktop. Analysis runs locally in each app.</p>
         </div>
         <aside class="hero-panel" aria-label="Analysis principles">
           <div class="panel-topline"><span class="panel-dot"></span><span>ANALYSIS PRINCIPLES</span><span class="panel-version">v0.1.0</span></div>
@@ -132,6 +134,15 @@ Set-ExecutionPolicy -Scope Process Bypass
 .\scripts\setup.ps1
 .\scripts\run.ps1</code></pre>
           </div>
+        </div>
+        <div class="mobile-card" id="android">
+          <div class="mobile-badge" aria-hidden="true">ANDROID · v1.0</div>
+          <div class="mobile-copy">
+            <h2>PermissionGuard for Android.</h2>
+            <p>Select an APK on your phone to review its package details, declared permissions, selected components, and signer metadata. The scan stays on-device. Requires Android 8.0 or later.</p>
+            <p class="mobile-note">The v1.0 APK is debug-signed for direct sideloading and testing; it is not a Play Store release. It does not install or run the APK being reviewed.</p>
+          </div>
+          <a class="button button-primary" href="https://github.com/usmanfa60/PermissionGuard/raw/refs/heads/main/releases/PermissionGuard-v1.0.apk">Download PermissionGuard v1.0 APK <span aria-hidden="true">↓</span></a>
         </div>
       </section>
 
